@@ -3,6 +3,7 @@ import { Routes, Route, BrowserRouter, Link } from 'react-router';
 import Header from './Components/PageEstructure/Header/Header';
 import Play from './Pages/Authenticated/Play';
 import User from './Pages/Authenticated/User';
+import Profile from './Pages/Authenticated/Profile';
 import Admin from './Pages/Admin/Admin';
 import SongManagement from './Pages/Admin/SongManagement';
 
@@ -22,6 +23,7 @@ function App() {
           }
         />
         <Route path="/User" element={<User />} />
+        <Route path="/Profile" element={<Profile />} />
         <Route path="/Admin" element={<Admin />} />
         <Route path="/Play" element={<Play />} />
         <Route path="/SongManagement" element={<SongManagement />} />
