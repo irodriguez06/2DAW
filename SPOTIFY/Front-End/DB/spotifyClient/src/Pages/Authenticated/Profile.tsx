@@ -6,6 +6,7 @@ import { getUser } from "../../Config/user";
 
 interface GETHistory {
     id: string;
+    user: string;
     track: string;
     date: string;
 }
@@ -13,6 +14,7 @@ interface GETHistory {
 interface GETPlaylist {
     id: string;
     title: string;
+    user: string;
 }
 
 const Profile = () => {
@@ -22,12 +24,12 @@ const Profile = () => {
 
     async function carregarDades(): Promise<void> {
         const historyResponse = await fetch(`${ENV.API_BASE_URL}/histories`);
-        const historyList: GETHistory[] = await historyResponse.json() as GETHistory[];
-        setHistory(historyList);
+        const allHistory: GETHistory[] = await historyResponse.json() as GETHistory[];
+        setHistory(allHistory.filter((item) => item.user === getUser()));
 
         const playlistsResponse = await fetch(`${ENV.API_BASE_URL}/playlists`);
-        const playlistList: GETPlaylist[] = await playlistsResponse.json() as GETPlaylist[];
-        setPlaylists(playlistList);
+        const allPlaylists: GETPlaylist[] = await playlistsResponse.json() as GETPlaylist[];
+        setPlaylists(allPlaylists.filter((playlist) => playlist.user === getUser()));
 
         const tracksResponse = await fetch(`${ENV.API_BASE_URL}/tracks`);
         const trackList: GETTrack[] = await tracksResponse.json() as GETTrack[];
@@ -40,7 +42,7 @@ const Profile = () => {
 
     return (
         <main>
-            <h2>Perfil de {getUser()}</h2>
+            <h2>Perfil</h2>
             <h3>Historial</h3>
             <ul>
                 {history.map((item) => {

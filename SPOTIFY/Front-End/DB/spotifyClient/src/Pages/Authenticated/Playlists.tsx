@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
+import type { SubmitEvent } from "react";
 import type { GETTrack } from "../../APIManagment/Tracks/Interfaces/Track";
 import { ENV } from "../../Config/env";
+import { getUser } from "../../Config/user";
 
 interface GETPlaylist {
     id: string;
     title: string;
+    user: string;
 }
 
 interface GETPlaylistTracks {
@@ -21,8 +24,27 @@ const Playlists = () => {
 
     async function carregarDadesPlaylist(): Promise<void> {
         const resposta: Response = await fetch(`${ENV.API_BASE_URL}/playlists`);
-        const listPlaylist: GETPlaylist[] = await resposta.json() as GETPlaylist[];
-        setPlaylists(listPlaylist);
+        const allPlaylists: GETPlaylist[] = await resposta.json() as GETPlaylist[];
+        setPlaylists(allPlaylists.filter((playlist) => playlist.user === getUser()));
+    }
+
+    async function crearPlaylist(event: SubmitEvent<HTMLFormElement>): Promise<void> {
+        event.preventDefault();
+        const formData = new FormData(event.currentTarget);
+        const title = String(formData.get("title") ?? "").trim();
+
+        await fetch(`${ENV.API_BASE_URL}/playlists`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                title,
+                user: getUser()
+            })
+        });
+
+        await carregarDadesPlaylist();
     }
 
     async function seleccionarPlaylist(playlist: GETPlaylist): Promise<void> {
@@ -52,6 +74,14 @@ const Playlists = () => {
     return (
         <main>
             <h2>Playlists</h2>
+            <form onSubmit={crearPlaylist}>
+                <label>
+                    Nom de la playlist:
+                    <input type="text" name="title" required />
+                </label>
+                <button type="submit">Crear playlist</button>
+            </form>
+
             <ul>
                 {playlists.map((playlist) => (
                     <li key={playlist.id}>
