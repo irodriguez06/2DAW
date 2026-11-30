@@ -1,0 +1,14 @@
+import { Link } from "react-router";
+
+const Admin = () => {
+    return (
+        <main>
+            <h2>Admin</h2>
+            <Link to="/SongManagement">Gestió de cançons</Link>
+            <br />
+            <Link to="/">Tornar</Link>
+        </main>
+    );
+};
+
+export default Admin;
