@@ -47,6 +47,21 @@ const Playlists = () => {
         await carregarDadesPlaylist();
     }
 
+    async function eliminarPlaylist(playlist: GETPlaylist): Promise<void> {
+        const resposta = await fetch(`${ENV.API_BASE_URL}/playlists/${playlist.id}`, {
+            method: "DELETE"
+        });
+
+        if (resposta.ok) {
+            if (selectedPlaylist?.id === playlist.id) {
+                setSelectedPlaylist(null);
+                setPlaylistTracks([]);
+            }
+
+            await carregarDadesPlaylist();
+        }
+    }
+
     async function seleccionarPlaylist(playlist: GETPlaylist): Promise<void> {
         setSelectedPlaylist(playlist);
         setPlaylistTracks([]);
@@ -87,6 +102,9 @@ const Playlists = () => {
                     <li key={playlist.id}>
                         <button type="button" onClick={() => seleccionarPlaylist(playlist)}>
                             {playlist.title}
+                        </button>
+                        <button type="button" onClick={() => eliminarPlaylist(playlist)}>
+                            Eliminar
                         </button>
                     </li>
                 ))}
