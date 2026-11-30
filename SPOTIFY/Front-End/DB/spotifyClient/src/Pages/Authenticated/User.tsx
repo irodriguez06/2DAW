@@ -8,6 +8,8 @@ const User = () => {
             <br />
             <Link to="/Profile">Perfil</Link>
             <br />
+            <Link to="/Playlists">Playlists</Link>
+            <br />
             <Link to="/">Tornar</Link>
         </main>
     );
