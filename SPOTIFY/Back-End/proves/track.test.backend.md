@@ -18,6 +18,30 @@ curl -i --request GET \
 
 **Prova satisfactòria:** Sí.
 
+## GET — Consultar un track determinat
+
+**Descripció:** Comprovar que l'API retorna el track determinat.
+
+**Comanda utilitzada:**
+
+```bash
+curl -i --request GET \
+  --url http://localhost:3000/tracks/6AAC90D9-6744-41D9-BB0E-4D39447A9651
+```
+
+**Resultat esperat:**
+
+- Codi HTTP: `200 OK`.
+- El cos de la resposta conté les dades del track amb aquest identificador.
+
+**Resultat obtingut:**
+
+- Codi HTTP: `500 Internal Server Error`.
+- Missatge: `The multi-part identifier "Track.id" could not be bound.`
+- La consulta utilitza l'àlies `t` per a la taula `Track`, però després intenta filtrar amb `Track.id`.
+
+**Prova satisfactòria:** No. Cal corregir la consulta i repetir la prova.
+
 ## POST — Afegir un track amb dades correctes
 
 **Descripció:** Comprovar que l'API crea bé un track amb dades correctes.
