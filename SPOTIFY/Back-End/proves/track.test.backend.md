@@ -149,3 +149,32 @@ curl -i --request PUT \
 }
 
 **Prova satisfactòria:** Sí.
+
+## PUT — Editar un track amb dades incorrectes (dades no vàlides)
+
+**Descripció:** Comprovar que l'API no permet editar un track amb dades no vàlides.
+
+**Comanda utilitzada:**
+
+```bash
+curl -i --request PUT \
+  --url http://localhost:3000/tracks/6AAC90D9-6744-41D9-BB0E-4D39447A9651
+```
+
+{
+		"id": "6AAC90D9-6744-41D9-BB0E-4D39447A9651",
+		"title": "Vino tinto",
+		"artist": "955F06B2-023D-4B18-9E15-80F28B4F9B23",
+		"duration": 0
+}
+
+**Resultat esperat:**
+
+- Codi HTTP: `400 Bad Request`.
+- El track no s'edita a la base de dades.
+
+{
+	"message": "Invalid data"
+}
+
+**Prova satisfactòria:** Sí.
