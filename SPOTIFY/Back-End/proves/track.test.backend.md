@@ -95,3 +95,28 @@ curl -i --request POST \
 RequestError: Validation failed for parameter 'artist_id'.
 
 **Prova satisfactòria:** Sí.
+
+## PUT — Editar un track amb dades correctes
+
+**Descripció:** Comprovar que l'API edita bé un track amb dades correctes.
+
+**Comanda utilitzada:**
+
+```bash
+curl -i --request PUT \
+  --url http://localhost:3000/tracks/6AAC90D9-6744-41D9-BB0E-4D39447A9651
+```
+
+{
+		"id": "6AAC90D9-6744-41D9-BB0E-4D39447A9651",
+		"title": "Vino tinto",
+		"artist": "955F06B2-023D-4B18-9E15-80F28B4F9B23",
+		"duration": 120
+}
+
+**Resultat esperat:**
+
+- Codi HTTP: `200 Ok`.
+- El track s'edita a la base de dades.
+
+**Prova satisfactòria:** Sí.
