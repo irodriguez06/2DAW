@@ -178,3 +178,27 @@ curl -i --request PUT \
 }
 
 **Prova satisfactòria:** Sí.
+
+## DELETE — Intentar eliminar un track amb likes associats
+
+**Descripció:** Comprovar què passa quan s'intenta eliminar un track que té likes associats.
+
+**Comanda utilitzada:**
+
+```bash
+curl -i --request DELETE \
+  --url http://localhost:3000/tracks/6AAC90D9-6744-41D9-BB0E-4D39447A9651
+```
+
+**Resultat esperat:**
+
+- Codi HTTP: `204 No Content`.
+- El track s'elimina correctament.
+
+**Resultat obtingut:**
+
+- Codi HTTP: `500 Internal Server Error`.
+- El track no s'elimina perquè hi ha registres relacionats a `dbo.Likes`.
+- Missatge: `The DELETE statement conflicted with the REFERENCE constraint "FK_Likes_Track".`
+
+**Prova satisfactòria:** No.
