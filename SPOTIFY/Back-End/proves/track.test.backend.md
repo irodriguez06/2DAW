@@ -211,12 +211,33 @@ curl -i --request DELETE \
 
 ```bash
 curl -i --request DELETE \
-  --url http://localhost:3000/tracks/
+  --url http://localhost:3000/tracks/E8E91800-3EB8-4A94-B51A-6E52E471AE8F
 ```
 
 **Resultat esperat:**
 
 - Codi HTTP: `204 No body returned for response`.
 - El track s'elimina correctament.
+
+**Prova satisfactòria:** Sí.
+
+## DELETE — Intentar eliminar un track que no existeix
+
+**Descripció:** Comprovar que no es pot eliminar un track de la base de dades si no existeix.
+
+**Comanda utilitzada:**
+
+```bash
+curl -i --request DELETE \
+  --url http://localhost:3000/tracks/E8E91800-3EB8-4A94-B51A-6E52E471AE8F
+```
+
+**Resultat esperat:**
+
+- Codi HTTP: `404 Not Found`.
+
+{
+	"message": "Track not found"
+}
 
 **Prova satisfactòria:** Sí.
