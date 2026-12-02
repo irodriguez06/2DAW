@@ -192,7 +192,7 @@ curl -i --request DELETE \
 
 **Resultat esperat:**
 
-- Codi HTTP: `204 No Content`.
+- Codi HTTP: `204 No body returned for response`.
 - El track s'elimina correctament.
 
 **Resultat obtingut:**
@@ -203,3 +203,20 @@ curl -i --request DELETE \
 
 **Prova satisfactòria:** No.
 
+## DELETE — Intentar eliminar un track sense likes associats
+
+**Descripció:** Comprovar que es pot eliminar un track de la base de dades.
+
+**Comanda utilitzada:**
+
+```bash
+curl -i --request DELETE \
+  --url http://localhost:3000/tracks/
+```
+
+**Resultat esperat:**
+
+- Codi HTTP: `204 No body returned for response`.
+- El track s'elimina correctament.
+
+**Prova satisfactòria:** Sí.
