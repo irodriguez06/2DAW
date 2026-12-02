@@ -42,6 +42,21 @@ curl -i --request GET \
 
 **Prova satisfactòria:** No. Cal corregir la consulta i repetir la prova.
 
+**Després de repetir la prova:** Ara sí que va bé, retorna:
+- Codi HTTP: `200 Ok`.
+
+{
+	"success": true,
+	"code": 200,
+	"data": {
+		"id": "6AAC90D9-6744-41D9-BB0E-4D39447A9651",
+		"title": "Vino tinto",
+		"artist_id": "955F06B2-023D-4B18-9E15-80F28B4F9B23",
+		"duration": 120,
+		"artist": "Estopa"
+	}
+}
+
 ## POST — Afegir un track amb dades correctes
 
 **Descripció:** Comprovar que l'API crea bé un track amb dades correctes.
