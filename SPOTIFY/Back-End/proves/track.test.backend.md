@@ -69,3 +69,29 @@ curl -i --request POST \
 }
 
 **Prova satisfactòria:** Sí.
+
+## POST — Afegir un track amb dades incorrectes (artist_ID no vàlid)
+
+**Descripció:** Comprovar que l'API dona error quan creo un track que té dades incorrectes.
+
+**Comanda utilitzada:**
+
+```bash
+curl -i --request POST \
+  --url http://localhost:3000/tracks/new
+```
+
+{
+    "title": "Por la raja de tu falda",
+	 	"artist": "TextQueNoEsUnID",
+	 	"duration": 120
+ }
+
+**Resultat esperat:**
+
+- Codi HTTP: `500 Internal Server Error`.
+- El track no s'afegeix a la base de dades.
+
+RequestError: Validation failed for parameter 'artist_id'.
+
+**Prova satisfactòria:** Sí.
