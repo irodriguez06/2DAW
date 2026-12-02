@@ -41,3 +41,31 @@ curl -i --request POST \
 - El track s'afegeix correctament a la base de dades.
 
 **Prova satisfactòria:** Sí.
+
+## POST — Afegir un track amb dades incorrectes (espai en blanc)
+
+**Descripció:** Comprovar que l'API dona error quan creo un track en el que hi falten dades.
+
+**Comanda utilitzada:**
+
+```bash
+curl -i --request POST \
+  --url http://localhost:3000/tracks/new
+```
+
+{
+    "title": "",
+	 	"artist": "955F06B2-023D-4B18-9E15-80F28B4F9B23",
+	 	"duration": 120
+ }
+
+**Resultat esperat:**
+
+- Codi HTTP: `400 Bad Request`.
+- El track no s'afegeix a la base de dades.
+
+{
+	"message": "Invalid data"
+}
+
+**Prova satisfactòria:** Sí.
