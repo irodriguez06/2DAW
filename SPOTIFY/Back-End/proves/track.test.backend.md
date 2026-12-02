@@ -57,6 +57,27 @@ curl -i --request GET \
 	}
 }
 
+## GET — Consultar un track inexistent
+
+**Descripció:** Comprovar que l'API no retorna un track inexistent.
+
+**Comanda utilitzada:**
+
+```bash
+curl -i --request GET \
+  --url http://localhost:3000/tracks/E8E91800-3EB8-4A94-B51A-6E52E471AE8F
+```
+
+**Resultat esperat:**
+
+- Codi HTTP: `404 Not fOUND`.
+
+{
+	"message": "Track not found"
+}
+
+**Prova satisfactòria:** Sí.
+
 ## POST — Afegir un track amb dades correctes
 
 **Descripció:** Comprovar que l'API crea bé un track amb dades correctes.
