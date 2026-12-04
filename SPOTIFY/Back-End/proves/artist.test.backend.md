@@ -171,3 +171,31 @@ curl -i --request PUT \
 
 **Prova satisfactòria:** Sí.
 
+## PUT — Editar un artist amb dades incorrectes (espai en blanc)
+
+**Descripció:** Comprovar que l'API no permet editar un artist amb dades en blanc.
+
+**Comanda utilitzada:**
+
+```bash
+curl -i --request PUT \
+  --url http://localhost:3000/artists/CBD632D5-9163-47A7-A19B-C95B3275B418
+```
+
+{
+		"id": "CBD632D5-9163-47A7-A19B-C95B3275B418",
+		"nom": "",
+		"alias": "Extremo Blando",
+		"pais": "Espanya"
+}
+
+**Resultat esperat:**
+
+- Codi HTTP: `400 Bad Request`.
+- L'artist no s'edita a la base de dades.
+
+{
+	"message": "Invalid data"
+}
+
+**Prova satisfactòria:** Sí.
