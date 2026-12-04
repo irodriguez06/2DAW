@@ -46,3 +46,24 @@ curl -i --request GET \
 }
 
 **Prova satisfactòria:** Sí.
+
+## GET — Consultar un artist inexistent
+
+**Descripció:** Comprovar que l'API no retorna un track inexistent.
+
+**Comanda utilitzada:**
+
+```bash
+curl -i --request GET \
+  --url http://localhost:3000/tracks/2D63C4F5-4260-4B4F-88FE-9DA2CCBAFD8B
+```
+
+**Resultat esperat:**
+
+- Codi HTTP: `404 Not fOUND`.
+
+{
+	"message": "Artist not found"
+}
+
+**Prova satisfactòria:** Sí.
