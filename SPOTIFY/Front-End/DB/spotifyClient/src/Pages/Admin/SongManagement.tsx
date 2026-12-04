@@ -17,7 +17,6 @@ interface GETPlaylist {
 }
 
 interface GETPlaylistTracks {
-    id: string;
     playlist: string;
     track: string;
 }

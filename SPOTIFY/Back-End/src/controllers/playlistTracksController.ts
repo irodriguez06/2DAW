@@ -8,7 +8,7 @@ import {
     createPlaylistTrack,
     deletePlaylistTrack,
     getAllPlaylistTracks,
-    getPlaylistTrackById,
+    getPlaylistTrack,
 } from "../serveis/track/playlistTracks/playlistTracksService";
 
 export async function getAllPlaylistTracksController(_req: Request, res: Response): Promise<Response> {
@@ -16,9 +16,10 @@ export async function getAllPlaylistTracksController(_req: Request, res: Respons
     return res.status(200).json(playlistTracks);
 }
 
-export async function getPlaylistTrackByIdController(req: Request, res: Response): Promise<Response> {
-    const result: SelectSuccessService<PlaylistTracksBD> | ErrorService = await getPlaylistTrackById(
-        req.params.id as string,
+export async function getPlaylistTrackController(req: Request, res: Response): Promise<Response> {
+    const result: SelectSuccessService<PlaylistTracksBD> | ErrorService = await getPlaylistTrack(
+        req.params.playlistId as string,
+        req.params.trackId as string,
     );
 
     if (!result.success) {
@@ -42,7 +43,8 @@ export async function postPlaylistTrackController(req: Request, res: Response): 
 
 export async function deletePlaylistTrackController(req: Request, res: Response): Promise<Response> {
     const result: DeleteSuccessService | ErrorService = await deletePlaylistTrack(
-        req.params.id as string,
+        req.params.playlistId as string,
+        req.params.trackId as string,
     );
 
     if (!result.success) {

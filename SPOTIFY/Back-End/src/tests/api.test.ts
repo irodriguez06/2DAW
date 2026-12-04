@@ -227,13 +227,15 @@ describe("API HTTP", () => {
 
         const playlistTrackResponse = await sendJson("/playlisttracks", "POST", { playlist: playlistId, track: trackId });
         assert.equal(playlistTrackResponse.status, 201);
-        const playlistTrack = await responseJson<{ data: { id: string } }>(playlistTrackResponse);
-        assert.ok(playlistTrack.data.id);
-        assert.equal((await send(`/playlisttracks/${playlistTrack.data.id}`)).status, 200);
-        assert.equal((await send("/playlisttracks/not-found")).status, 404);
-        assert.equal((await send(`/playlisttracks/${playlistTrack.data.id}`, { method: "DELETE" })).status, 204);
-        assert.equal((await send(`/playlisttracks/${playlistTrack.data.id}`)).status, 404);
-        assert.equal((await send("/playlisttracks/not-found", { method: "DELETE" })).status, 404);
+        const playlistTrack = await responseJson<{ data: number }>(playlistTrackResponse);
+        assert.equal(playlistTrack.data, 1);
+        const playlistTrackPath = `/playlisttracks/${playlistId}/${trackId}`;
+        const missingPlaylistTrackPath = "/playlisttracks/00000000-0000-0000-0000-000000000000/00000000-0000-0000-0000-000000000000";
+        assert.equal((await send(playlistTrackPath)).status, 200);
+        assert.equal((await send(missingPlaylistTrackPath)).status, 404);
+        assert.equal((await send(playlistTrackPath, { method: "DELETE" })).status, 204);
+        assert.equal((await send(playlistTrackPath)).status, 404);
+        assert.equal((await send(missingPlaylistTrackPath, { method: "DELETE" })).status, 404);
 
         const invalidAlbumTrack = await sendJson("/albumtracks", "POST", { album: "", track: trackId });
         assert.equal(invalidAlbumTrack.status, 400);

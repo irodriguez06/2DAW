@@ -2,13 +2,13 @@ import { Router } from "express";
 import {
     deletePlaylistTrackController,
     getAllPlaylistTracksController,
-    getPlaylistTrackByIdController,
+    getPlaylistTrackController,
     postPlaylistTrackController,
 } from "../controllers/playlistTracksController";
 
 export const playlistTrackRouter: Router = Router();
 
 playlistTrackRouter.get("/", getAllPlaylistTracksController);
-playlistTrackRouter.get("/:id", getPlaylistTrackByIdController);
+playlistTrackRouter.get("/:playlistId/:trackId", getPlaylistTrackController);
 playlistTrackRouter.post("/", postPlaylistTrackController);
-playlistTrackRouter.delete("/:id", deletePlaylistTrackController);
+playlistTrackRouter.delete("/:playlistId/:trackId", deletePlaylistTrackController);

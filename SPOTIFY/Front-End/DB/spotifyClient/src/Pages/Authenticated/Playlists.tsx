@@ -12,7 +12,6 @@ interface GETPlaylist {
 }
 
 interface GETPlaylistTracks {
-    id: string;
     playlist: string;
     track: string;
 }
@@ -114,6 +113,23 @@ const Playlists = () => {
         setPlaylistTracks(selectedTracks);
     }
 
+    async function treureTrack(track: GETTrack): Promise<void> {
+        if (selectedPlaylist === null) {
+            return;
+        }
+
+        const resposta = await fetch(
+            `${ENV.API_BASE_URL}/playlisttracks/${selectedPlaylist.id}/${track.id}`,
+            { method: "DELETE" }
+        );
+
+        if (resposta.ok) {
+            setPlaylistTracks((currentTracks) =>
+                currentTracks.filter((currentTrack) => currentTrack.id !== track.id)
+            );
+        }
+    }
+
     useEffect(() => {
         void carregarDadesPlaylist();
     }, []);
@@ -174,7 +190,12 @@ const Playlists = () => {
                     <h3>Cançons de {selectedPlaylist.title}</h3>
                     <ul>
                         {playlistTracks.map((track) => (
-                            <li key={track.id}>{track.title}</li>
+                            <li key={track.id}>
+                                {track.title}
+                                <button type="button" onClick={() => treureTrack(track)}>
+                                    Treure de la playlist
+                                </button>
+                            </li>
                         ))}
                     </ul>
                 </section>

@@ -1,7 +1,6 @@
 export interface PlaylistTracks {
-    id: string; //PK
-    playlist: string; //FK
-    track: string; //FK
+    playlist: string;
+    track: string;
 }
 
 // Afegir (post), treure (delete), llegir

@@ -14,24 +14,27 @@ export async function getAllPlaylistTracks(): Promise<PlaylistTracksBD[]> {
     const request: sql.Request = pool.request();
 
     const result: IResult<PlaylistTracksBD> = await request.query(`
-        SELECT id, playlist_id AS playlist, track_id AS track
+        SELECT playlist_id AS playlist, track_id AS track
         FROM PlaylistTracks
     `);
 
     return result.recordset;
 }
 
-export async function getPlaylistTrackById(
-    idPlaylistTrack: string,
+export async function getPlaylistTrack(
+    playlistId: string,
+    trackId: string,
 ): Promise<SelectSuccessService<PlaylistTracksBD> | ErrorService> {
     const pool: ConnectionPool = await getConnection();
     const request: sql.Request = pool.request();
-    request.input("id", sql.UniqueIdentifier, idPlaylistTrack);
+    request.input("playlist", sql.UniqueIdentifier, playlistId);
+    request.input("track", sql.UniqueIdentifier, trackId);
 
     const result: IResult<PlaylistTracksBD> = await request.query(`
-        SELECT id, playlist_id AS playlist, track_id AS track
+        SELECT playlist_id AS playlist, track_id AS track
         FROM PlaylistTracks
-        WHERE id = @id
+        WHERE playlist_id = @playlist
+          AND track_id = @track
     `);
 
     if (result.recordset.length === 0) {
@@ -80,15 +83,19 @@ export async function createPlaylistTrack(
 }
 
 export async function deletePlaylistTrack(
-    idPlaylistTrack: string,
+    playlistId: string,
+    trackId: string,
 ): Promise<DeleteSuccessService | ErrorService> {
     const pool: ConnectionPool = await getConnection();
     const request: sql.Request = pool.request();
-    request.input("id", sql.UniqueIdentifier, idPlaylistTrack);
+    request.input("playlist", sql.UniqueIdentifier, playlistId);
+    request.input("track", sql.UniqueIdentifier, trackId);
 
-    const result: IResult<PlaylistTracksBD> = await request.query(
-        "DELETE FROM PlaylistTracks WHERE id = @id",
-    );
+    const result: IResult<PlaylistTracksBD> = await request.query(`
+        DELETE FROM PlaylistTracks
+        WHERE playlist_id = @playlist
+          AND track_id = @track
+    `);
 
     if (result.rowsAffected[0] === 0) {
         return { success: false, code: 404, message: "Playlist track not found" };

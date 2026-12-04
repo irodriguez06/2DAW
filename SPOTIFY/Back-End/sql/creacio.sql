@@ -119,16 +119,12 @@ CREATE TABLE History (
 
 
 CREATE TABLE PlaylistTracks (
-    id UNIQUEIDENTIFIER NOT NULL
-        CONSTRAINT PK_PlaylistTracks PRIMARY KEY
-        CONSTRAINT DF_PlaylistTracks_Id DEFAULT NEWID(),
-
     playlist_id UNIQUEIDENTIFIER NOT NULL,
 
     track_id UNIQUEIDENTIFIER NOT NULL,
 
-    CONSTRAINT UQ_PlaylistTracks
-        UNIQUE (playlist_id, track_id),
+    CONSTRAINT PK_PlaylistTracks
+        PRIMARY KEY (playlist_id, track_id),
 
     CONSTRAINT FK_PlaylistTracks_Playlist
         FOREIGN KEY (playlist_id)
