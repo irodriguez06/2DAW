@@ -17,3 +17,32 @@ curl -i --request GET \
 - El cos de la resposta conté la llista de artistes.
 
 **Prova satisfactòria:** Sí.
+
+## GET — Consultar un artist determinat
+
+**Descripció:** Comprovar que l'API retorna l'artista determinat.
+
+**Comanda utilitzada:**
+
+```bash
+curl -i --request GET \
+  --url http://localhost:3000/artists/2D63C4F5-4260-4B4F-88FE-9DA2CCBAFD8A
+```
+
+**Resultat esperat:**
+
+- Codi HTTP: `200 OK`.
+- El cos de la resposta conté les dades de l'artist amb aquest identificador.
+
+{
+	"success": true,
+	"code": 200,
+	"data": {
+		"id": "2D63C4F5-4260-4B4F-88FE-9DA2CCBAFD8A",
+		"nom": "Melendi",
+		"alias": null,
+		"pais": "Espanya"
+	}
+}
+
+**Prova satisfactòria:** Sí.
