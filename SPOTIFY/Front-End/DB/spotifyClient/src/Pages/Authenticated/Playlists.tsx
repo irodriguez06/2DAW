@@ -21,6 +21,8 @@ const Playlists = () => {
     const [playlists, setPlaylists] = useState<GETPlaylist[]>([]);
     const [selectedPlaylist, setSelectedPlaylist] = useState<GETPlaylist | null>(null);
     const [playlistTracks, setPlaylistTracks] = useState<GETTrack[]>([]);
+    const [editingPlaylist, setEditingPlaylist] = useState<GETPlaylist | null>(null);
+    const [editedTitle, setEditedTitle] = useState("");
 
     async function carregarDadesPlaylist(): Promise<void> {
         const resposta: Response = await fetch(`${ENV.API_BASE_URL}/playlists`);
@@ -58,6 +60,36 @@ const Playlists = () => {
                 setPlaylistTracks([]);
             }
 
+            await carregarDadesPlaylist();
+        }
+    }
+
+    async function editarPlaylist(event: SubmitEvent<HTMLFormElement>): Promise<void> {
+        event.preventDefault();
+        if (editingPlaylist === null) {
+            return;
+        }
+
+        const resposta = await fetch(`${ENV.API_BASE_URL}/playlists/${editingPlaylist.id}`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                title: editedTitle,
+                user: getUser()
+            })
+        });
+
+        if (resposta.ok) {
+            if (selectedPlaylist?.id === editingPlaylist.id) {
+                setSelectedPlaylist({
+                    ...selectedPlaylist,
+                    title: editedTitle
+                });
+            }
+
+            setEditingPlaylist(null);
             await carregarDadesPlaylist();
         }
     }
@@ -103,12 +135,39 @@ const Playlists = () => {
                         <button type="button" onClick={() => seleccionarPlaylist(playlist)}>
                             {playlist.title}
                         </button>
+                        <button
+                            type="button"
+                            onClick={() => {
+                                setEditingPlaylist(playlist);
+                                setEditedTitle(playlist.title);
+                            }}
+                        >
+                            Editar
+                        </button>
                         <button type="button" onClick={() => eliminarPlaylist(playlist)}>
                             Eliminar
                         </button>
                     </li>
                 ))}
             </ul>
+
+            {editingPlaylist !== null && (
+                <form onSubmit={editarPlaylist}>
+                    <label>
+                        Nou nom:
+                        <input
+                            type="text"
+                            value={editedTitle}
+                            onChange={(event) => setEditedTitle(event.target.value)}
+                            required
+                        />
+                    </label>
+                    <button type="submit">Desar</button>
+                    <button type="button" onClick={() => setEditingPlaylist(null)}>
+                        Cancel·lar
+                    </button>
+                </form>
+            )}
 
             {selectedPlaylist !== null && (
                 <section>
