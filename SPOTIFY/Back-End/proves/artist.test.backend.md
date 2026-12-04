@@ -55,7 +55,7 @@ curl -i --request GET \
 
 ```bash
 curl -i --request GET \
-  --url http://localhost:3000/tracks/2D63C4F5-4260-4B4F-88FE-9DA2CCBAFD8B
+  --url http://localhost:3000/artists/2D63C4F5-4260-4B4F-88FE-9DA2CCBAFD8B
 ```
 
 **Resultat esperat:**
@@ -65,5 +65,29 @@ curl -i --request GET \
 {
 	"message": "Artist not found"
 }
+
+**Prova satisfactòria:** Sí.
+
+## POST — Afegir un artist amb dades correctes
+
+**Descripció:** Comprovar que l'API crea bé un artist amb dades correctes.
+
+**Comanda utilitzada:**
+
+```bash
+curl -i --request POST \
+  --url http://localhost:3000/artists/new
+```
+
+ {
+    "nom": "Extremo Duro",
+	"alias": "Extremo Duro",
+    "pais": "Espanya"
+}
+
+**Resultat esperat:**
+
+- Codi HTTP: `201 Created`.
+- L'artist s'afegeix correctament a la base de dades.
 
 **Prova satisfactòria:** Sí.
