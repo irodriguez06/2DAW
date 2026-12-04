@@ -91,3 +91,31 @@ curl -i --request POST \
 - L'artist s'afegeix correctament a la base de dades.
 
 **Prova satisfactòria:** Sí.
+
+## POST — Afegir un artist amb dades incorrectes (espai en blanc)
+
+**Descripció:** Comprovar que l'API dona error quan creo un artist en el que hi falten dades.
+
+**Comanda utilitzada:**
+
+```bash
+curl -i --request POST \
+  --url http://localhost:3000/artists/new
+```
+
+ {
+    "nom": "",
+	"alias": "Extremo Duro",
+    "pais": "Espanya"
+}
+
+**Resultat esperat:**
+
+- Codi HTTP: `400 Bad Request`.
+- L'artist no s'afegeix a la base de dades.
+
+{
+	"message": "Invalid data"
+}
+
+**Prova satisfactòria:** Sí.
