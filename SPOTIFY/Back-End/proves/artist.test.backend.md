@@ -147,3 +147,27 @@ curl -i --request POST \
 }
 
 **Prova satisfactòria:** Sí.
+
+## PUT — Editar un artist amb dades correctes
+
+**Descripció:** Comprovar que l'API edita bé un artist amb dades correctes.
+
+**Comanda utilitzada:**
+
+```bash
+curl -i --request PUT \
+  --url http://localhost:3000/artists/
+```
+{
+		"nom": "Extremo Blando",
+		"alias": "Extremo Blando",
+		"pais": "Espanya"
+}
+
+**Resultat esperat:**
+
+- Codi HTTP: `200 Ok`.
+- L'artist s'edita a la base de dades.
+
+**Prova satisfactòria:** Sí.
+
