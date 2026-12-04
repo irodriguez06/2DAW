@@ -246,3 +246,24 @@ curl -i --request DELETE \
 - El track s'elimina correctament.
 
 **Prova satisfactòria:** Sí.
+
+## DELETE — Intentar eliminar un artist que no existeix
+
+**Descripció:** Comprovar que no es pot eliminar un artist de la base de dades si no existeix.
+
+**Comanda utilitzada:**
+
+```bash
+curl -i --request DELETE \
+  --url http://localhost:3000/artists/CBD632D5-9163-47A7-A19B-C95B3275B419
+```
+
+**Resultat esperat:**
+
+- Codi HTTP: `404 Not Found`.
+
+{
+	"message": "Artist not found"
+}
+
+**Prova satisfactòria:** Sí.
