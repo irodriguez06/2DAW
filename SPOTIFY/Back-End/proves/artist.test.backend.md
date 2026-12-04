@@ -228,3 +228,21 @@ curl -i --request PUT \
 }
 
 **Prova satisfactòria:** Sí.
+
+## DELETE — Intentar eliminar un artist
+
+**Descripció:** Comprovar que es pot eliminar un artist de la base de dades.
+
+**Comanda utilitzada:**
+
+```bash
+curl -i --request DELETE \
+  --url http://localhost:3000/artists/CBD632D5-9163-47A7-A19B-C95B3275B418
+```
+
+**Resultat esperat:**
+
+- Codi HTTP: `204 No body returned for response`.
+- El track s'elimina correctament.
+
+**Prova satisfactòria:** Sí.
