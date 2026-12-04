@@ -119,3 +119,31 @@ curl -i --request POST \
 }
 
 **Prova satisfactòria:** Sí.
+
+## POST — Afegir un artist amb dades incorrectes (country no vàlid)
+
+**Descripció:** Comprovar que l'API dona error quan creo un artist amb un country no vàlid.
+
+**Comanda utilitzada:**
+
+```bash
+curl -i --request POST \
+  --url http://localhost:3000/artists/new
+```
+
+ {
+    "nom": "Marea",
+	"alias": "Marea",
+    "pais": "Olot"
+}
+
+**Resultat esperat:**
+
+- Codi HTTP: `404 Not Found`.
+- L'artist no s'afegeix a la base de dades.
+
+{
+	"message": "Country Olot not found"
+}
+
+**Prova satisfactòria:** Sí.
