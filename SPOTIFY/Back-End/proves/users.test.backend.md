@@ -192,3 +192,29 @@ curl -i --request PUT \
 }
 
 **Prova satisfactòria:** Sí.
+
+## PUT — Editar un user amb dades incorrectes (country no vàlid)
+
+**Descripció:** Comprovar que l'API no permet editar un user amb dades no vàlides.
+
+**Comanda utilitzada:**
+
+```bash
+curl -i --request PUT \
+  --url http://localhost:3000/users/CBD632D5-9163-47A7-A19B-C95B3275B418
+```
+ {
+    "email": "bernat@gmail.com",
+	"country": "La Canya"
+ }
+
+**Resultat esperat:**
+
+- Codi HTTP: `404 Not Found`.
+- L'usuari no s'edita a la base de dades.
+
+{
+	"message": "Country La Canya not found"
+}
+
+**Prova satisfactòria:** Sí.
