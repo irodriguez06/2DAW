@@ -109,3 +109,24 @@ curl -i --request POST \
 }
 
 **Prova satisfactòria:** Sí.
+
+## PUT — Editar un country amb dades correctes
+
+**Descripció:** Comprovar que l'API edita bé un country amb dades correctes.
+
+**Comanda utilitzada:**
+
+```bash
+curl -i --request PUT \
+  --url 
+```
+ {
+	 "name": "Irlanda"
+ }
+
+**Resultat esperat:**
+
+- Codi HTTP: `200 Ok`.
+- El pais s'edita a la base de dades.
+
+**Prova satisfactòria:** Sí.
