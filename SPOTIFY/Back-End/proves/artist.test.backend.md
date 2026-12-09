@@ -243,7 +243,7 @@ curl -i --request DELETE \
 **Resultat esperat:**
 
 - Codi HTTP: `204 No body returned for response`.
-- El track s'elimina correctament.
+- L'artista s'elimina correctament.
 
 **Prova satisfactòria:** Sí.
 

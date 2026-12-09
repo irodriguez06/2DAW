@@ -218,3 +218,21 @@ curl -i --request PUT \
 }
 
 **Prova satisfactòria:** Sí.
+
+## DELETE — Intentar eliminar un usuari
+
+**Descripció:** Comprovar que es pot eliminar un user de la base de dades.
+
+**Comanda utilitzada:**
+
+```bash
+curl -i --request DELETE \
+  --url http://localhost:3000/users/B24920DA-3D49-44E1-8596-7B129E6AB61C
+```
+
+**Resultat esperat:**
+
+- Codi HTTP: `204 No body returned for response`.
+- L'usuari s'elimina correctament.
+
+**Prova satisfactòria:** Sí.
