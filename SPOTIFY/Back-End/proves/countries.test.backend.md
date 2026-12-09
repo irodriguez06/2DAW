@@ -42,3 +42,24 @@ curl -i --request GET \
 		"name": "Espanya"
 	}
 }
+
+## GET — Consultar un country inexistent
+
+**Descripció:** Comprovar que l'API no retorna un country inexistent.
+
+**Comanda utilitzada:**
+
+```bash
+curl -i --request GET \
+  --url http://localhost:3000/countries/04E44A18-721D-414A-98A1-3C9530520E9E
+```
+
+**Resultat esperat:**
+
+- Codi HTTP: `404 Not fOUND`.
+
+{
+	"message": "Country not found"
+}
+
+**Prova satisfactòria:** Sí.
