@@ -116,3 +116,31 @@ curl -i --request POST \
 }
 
 **Prova satisfactòria:** Sí.
+
+
+## POST — Afegir un user amb dades incorrectes (country no vàlid)
+
+**Descripció:** Comprovar que l'API dona error quan creo un user amb un country no vàlid.
+
+**Comanda utilitzada:**
+
+```bash
+curl -i --request POST \
+  --url http://localhost:3000/users
+```
+
+{
+		"email": "bernat@gmail.com",
+		"country": "Sant Joan les Fonts"
+}
+
+**Resultat esperat:**
+
+- Codi HTTP: `404 Not Found`.
+- L'usuari no s'afegeix a la base de dades.
+
+{
+	"message": "Country Sant Joan les Fonts not found"
+}
+
+**Prova satisfactòria:** Sí.
