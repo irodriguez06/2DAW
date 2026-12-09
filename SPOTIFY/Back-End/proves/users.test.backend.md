@@ -18,6 +18,34 @@ curl -i --request GET \
 
 **Prova satisfactòria:** Sí.
 
+## GET — Consultar un user determinat
+
+**Descripció:** Comprovar que l'API retorna l'usuari determinat.
+
+**Comanda utilitzada:**
+
+```bash
+curl -i --request GET \
+  --url http://localhost:3000/users/B24920DA-3D49-44E1-8596-7B129E6AB61C
+```
+
+**Resultat esperat:**
+
+- Codi HTTP: `200 OK`.
+- El cos de la resposta conté les dades de l'usuari amb aquest identificador.
+
+{
+	"success": true,
+	"code": 200,
+	"data": {
+		"id": "B24920DA-3D49-44E1-8596-7B129E6AB61C",
+		"email": "isaac@gmail.com",
+		"country": "Espanya"
+	}
+}
+
+**Prova satisfactòria:** Sí.
+
 ## POST — Afegir un user amb dades correctes
 
 **Descripció:** Comprovar que l'API crea bé un user amb dades correctes.
