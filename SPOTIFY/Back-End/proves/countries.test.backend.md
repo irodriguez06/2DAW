@@ -84,3 +84,28 @@ curl -i --request POST \
 - El pais s'afegeix correctament a la base de dades.
 
 **Prova satisfactòria:** Sí.
+
+## POST — Afegir un pais amb dades incorrectes (espai en blanc)
+
+**Descripció:** Comprovar que l'API dona error quan creo un country en el que hi falten dades.
+
+**Comanda utilitzada:**
+
+```bash
+curl -i --request POST \
+  --url http://localhost:3000/countries
+```
+{
+	"name": ""
+}
+
+**Resultat esperat:**
+
+- Codi HTTP: `400 Bad Request`.
+- El pais no s'afegeix a la base de dades.
+
+{
+	"message": "Invalid data"
+}
+
+**Prova satisfactòria:** Sí.
