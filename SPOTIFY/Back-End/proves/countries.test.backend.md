@@ -130,3 +130,29 @@ curl -i --request PUT \
 - El pais s'edita a la base de dades.
 
 **Prova satisfactòria:** Sí.
+
+## PUT — Editar un country amb dades incorrectes (espai en blanc)
+
+**Descripció:** Comprovar que l'API no permet editar un country amb dades en blanc.
+
+**Comanda utilitzada:**
+
+```bash
+curl -i --request PUT \
+  --url http://localhost:3000/countries/784405B2-D19A-4C67-88F6-432A602A4671
+```
+
+ {
+	 "name": ""
+ }
+
+**Resultat esperat:**
+
+- Codi HTTP: `400 Bad Request`.
+- El pais no s'edita a la base de dades.
+
+{
+	"message": "Invalid data"
+}
+
+**Prova satisfactòria:** Sí.
