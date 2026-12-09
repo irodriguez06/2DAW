@@ -17,3 +17,28 @@ curl -i --request GET \
 - El cos de la resposta conté la llista de countries.
 
 **Prova satisfactòria:** Sí.
+
+## GET — Consultar un country determinat
+
+**Descripció:** Comprovar que l'API retorna el pais determinat.
+
+**Comanda utilitzada:**
+
+```bash
+curl -i --request GET \
+  --url http://localhost:3000/countries/04E44A18-721D-414A-98A1-3C9530520E9D
+```
+
+**Resultat esperat:**
+
+- Codi HTTP: `200 OK`.
+- El cos de la resposta conté les dades del country amb aquest identificador.
+
+{
+	"success": true,
+	"code": 200,
+	"data": {
+		"id": "04E44A18-721D-414A-98A1-3C9530520E9D",
+		"name": "Espanya"
+	}
+}
