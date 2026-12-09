@@ -63,3 +63,24 @@ curl -i --request GET \
 }
 
 **Prova satisfactòria:** Sí.
+
+## POST — Afegir un country amb dades correctes
+
+**Descripció:** Comprovar que l'API crea bé un country amb dades correctes.
+
+**Comanda utilitzada:**
+
+```bash
+curl -i --request POST \
+  --url http://localhost:3000/countries
+```
+{
+	 "name": "Portugal"
+}  
+
+**Resultat esperat:**
+
+- Codi HTTP: `201 Created`.
+- El pais s'afegeix correctament a la base de dades.
+
+**Prova satisfactòria:** Sí.
