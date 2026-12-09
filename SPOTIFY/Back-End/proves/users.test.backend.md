@@ -46,6 +46,27 @@ curl -i --request GET \
 
 **Prova satisfactòria:** Sí.
 
+## GET — Consultar un usuari inexistent
+
+**Descripció:** Comprovar que l'API no retorna un user inexistent.
+
+**Comanda utilitzada:**
+
+```bash
+curl -i --request GET \
+  --url http://localhost:3000/users/B24920DA-3D49-44E1-8596-7B129E6AB61D
+```
+
+**Resultat esperat:**
+
+- Codi HTTP: `404 Not fOUND`.
+
+{
+	"message": "User not found"
+}
+
+**Prova satisfactòria:** Sí.
+
 ## POST — Afegir un user amb dades correctes
 
 **Descripció:** Comprovar que l'API crea bé un user amb dades correctes.
