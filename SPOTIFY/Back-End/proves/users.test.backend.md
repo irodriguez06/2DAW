@@ -236,3 +236,24 @@ curl -i --request DELETE \
 - L'usuari s'elimina correctament.
 
 **Prova satisfactòria:** Sí.
+
+## DELETE — Intentar eliminar un user que no existeix
+
+**Descripció:** Comprovar que no es pot eliminar un usuari de la base de dades si no existeix.
+
+**Comanda utilitzada:**
+
+```bash
+curl -i --request DELETE \
+  --url http://localhost:3000/users/B24920DA-3D49-44E1-8596-7B129E6AB61R
+```
+
+**Resultat esperat:**
+
+- Codi HTTP: `404 Not Found`.
+
+{
+	"message": "User not found"
+}
+
+**Prova satisfactòria:** Sí.
