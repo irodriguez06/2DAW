@@ -144,3 +144,26 @@ curl -i --request POST \
 }
 
 **Prova satisfactòria:** Sí.
+
+## PUT — Editar un user amb dades correctes
+
+**Descripció:** Comprovar que l'API edita bé un usuari amb dades correctes.
+
+**Comanda utilitzada:**
+
+```bash
+curl -i --request PUT \
+  --url http://localhost:3000/users/B24920DA-3D49-44E1-8596-7B129E6AB61C
+```
+ {
+    "email": "bernat@gmail.com",
+	"country": "Espanya"
+ }
+
+**Resultat esperat:**
+
+- Codi HTTP: `200 Ok`.
+- L'usuari s'edita a la base de dades.
+
+**Prova satisfactòria:** Sí.
+
