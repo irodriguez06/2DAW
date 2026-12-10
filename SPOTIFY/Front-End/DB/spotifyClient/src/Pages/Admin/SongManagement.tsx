@@ -101,6 +101,16 @@ const SongManagement = () => {
         setPlayingTrackTitle(track.title);
     }
 
+    async function deleteTrack(track: GETTrack): Promise<void> {
+        const response = await fetch(`${ENV.API_BASE_URL}/tracks/${track.id}`, {
+            method: "DELETE"
+        });
+
+        if (response.ok) {
+            await carregarDadesTrack();
+        }
+    }
+
     return (
         <main className="song-management">
             <h1>Llistat de cançons</h1>
@@ -124,6 +134,7 @@ const SongManagement = () => {
                                     tracks={tracks}
                                     play={handlePlay}
                                     edit={edit}
+                                    deleteTrack={deleteTrack}
                                 />
                             </tbody>
                         </table>

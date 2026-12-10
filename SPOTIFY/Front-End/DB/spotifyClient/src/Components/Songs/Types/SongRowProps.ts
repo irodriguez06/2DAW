@@ -8,4 +8,5 @@ export interface SongRowProps {
     duration: number;
     play: () => void;
     edit?: (t: Track) => void;
+    deleteTrack?: () => void;
 }

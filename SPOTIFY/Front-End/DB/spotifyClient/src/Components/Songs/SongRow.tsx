@@ -27,6 +27,9 @@ const SongRow = (props: SongRowProps) => {
             {props.edit !== undefined && (
                 <td><button type="button" onClick={editar}>Edit</button></td>
             )}
+            {props.deleteTrack !== undefined && (
+                <td><button type="button" onClick={props.deleteTrack}>Eliminar</button></td>
+            )}
         </tr>
     );
 }
