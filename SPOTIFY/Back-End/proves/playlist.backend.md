@@ -115,6 +115,32 @@ curl -i --request POST \
 
 **Prova satisfactòria:** Sí.
 
+## POST — Afegir un playlist amb dades incorrectes (usuari no existeixx)
+
+**Descripció:** Comprovar que l'API dona error quan creo una playlist en el que l'usuari no existeix.
+
+**Comanda utilitzada:**
+
+```bash
+curl -i --request POST \
+  --url http://localhost:3000/playlists
+```
+ {
+    "title": "Prova playlist",
+	"user": "B7D2444B-D8A3-4064-9F88-65C737620549"
+ }
+
+**Resultat esperat:**
+
+- Codi HTTP: `404 Not Found`.
+- La playlist no s'afegeix a la base de dades.
+
+{
+	"message": "User B7D2444B-D8A3-4064-9F88-65C737620549 not found"
+}
+
+**Prova satisfactòria:** Sí.
+
 ## PUT — Editar una playlist amb dades correctes
 
 **Descripció:** Comprovar que l'API edita bé una playlist amb dades correctes.
