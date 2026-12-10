@@ -45,7 +45,7 @@ const AddSongForm = (props: AddSongFormProps) => {
                 <p>
                     <label>
                         Duration:
-                        <input type="number" name="duration" defaultValue={props.song?.duration} required />
+                        <input type="number" name="duration" defaultValue={props.song?.duration} min="1" required />
                     </label>
                 </p>
                 <p>
@@ -66,7 +66,6 @@ const AddSongForm = (props: AddSongFormProps) => {
                                 </select>
                                 : <></>
                         }
-                        <button>Add</button>
                     </label>
                 </p>
                 <button type="submit">Desa</button>
