@@ -114,3 +114,26 @@ curl -i --request POST \
 }
 
 **Prova satisfactòria:** Sí.
+
+## PUT — Editar una playlist amb dades correctes
+
+**Descripció:** Comprovar que l'API edita bé una playlist amb dades correctes.
+
+**Comanda utilitzada:**
+
+```bash
+curl -i --request PUT \
+  --url http://localhost:3000/playlists/A59B6E6B-8738-452F-A002-48A7C6237A26
+```
+ {
+    "title": "Cançons discoteca",
+	"user": "B7D2444B-D8A3-4064-9F88-65C737620547"
+ }
+
+**Resultat esperat:**
+
+- Codi HTTP: `200 Ok`.
+- La playlist s'edita a la base de dades.
+
+**Prova satisfactòria:** Sí.
+
