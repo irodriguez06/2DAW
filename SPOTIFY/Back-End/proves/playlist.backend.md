@@ -45,3 +45,24 @@ curl -i --request GET \
 }
 
 **Prova satisfactòria:** Sí.
+
+## GET — Consultar una playlist inexistent
+
+**Descripció:** Comprovar que l'API no retorna una playlist inexistent.
+
+**Comanda utilitzada:**
+
+```bash
+curl -i --request GET \
+  --url http://localhost:3000/playlists/7C5BC527-79B8-40D2-9AC9-6B69A265E61C
+```
+
+**Resultat esperat:**
+
+- Codi HTTP: `404 Not fOUND`.
+
+{
+	"message": "Playlist not found"
+}
+
+**Prova satisfactòria:** Sí.
