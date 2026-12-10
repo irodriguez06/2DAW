@@ -189,3 +189,30 @@ curl -i --request PUT \
 }
 
 **Prova satisfactòria:** Sí.
+
+## PUT — Editar una playlist amb dades incorrectes (usuari no existeix)
+
+**Descripció:** Comprovar que l'API no permet editar una playlist en la qual l'usuari no existeix.
+
+**Comanda utilitzada:**
+
+```bash
+curl -i --request PUT \
+  --url http://localhost:3000/playlists/A59B6E6B-8738-452F-A002-48A7C6237A26
+```
+
+ {
+    "title": "Cançons discoteca",
+	"user": "B7D2444B-D8A3-4064-9F88-65C737620549"
+ }
+
+**Resultat esperat:**
+
+- Codi HTTP: `404 Not Found`.
+- La playlist no s'edita a la base de dades.
+
+{
+	"message": "User B7D2444B-D8A3-4064-9F88-65C737620549 not found"
+}
+
+**Prova satisfactòria:** Sí.
