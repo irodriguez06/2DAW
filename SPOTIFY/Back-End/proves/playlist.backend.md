@@ -137,3 +137,29 @@ curl -i --request PUT \
 
 **Prova satisfactòria:** Sí.
 
+## PUT — Editar una playlist amb dades incorrectes (espai en blanc)
+
+**Descripció:** Comprovar que l'API no permet editar una playlist amb dades en blanc.
+
+**Comanda utilitzada:**
+
+```bash
+curl -i --request PUT \
+  --url http://localhost:3000/playlists/A59B6E6B-8738-452F-A002-48A7C6237A26
+```
+
+ {
+    "title": "",
+	  "user": "B7D2444B-D8A3-4064-9F88-65C737620547"
+ }
+
+**Resultat esperat:**
+
+- Codi HTTP: `400 Bad Request`.
+- La playlist no s'edita a la base de dades.
+
+{
+	"message": "Invalid data"
+}
+
+**Prova satisfactòria:** Sí.
