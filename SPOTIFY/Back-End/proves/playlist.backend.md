@@ -18,3 +18,30 @@ curl -i --request GET \
 
 **Prova satisfactòria:** Sí.
 
+## GET — Consultar una playlist determinada
+
+**Descripció:** Comprovar que l'API retorna la playlist determinada.
+
+**Comanda utilitzada:**
+
+```bash
+curl -i --request GET \
+  --url http://localhost:3000/playlists/7C5BC527-79B8-40D2-9AC9-6B69A265E61B
+```
+
+**Resultat esperat:**
+
+- Codi HTTP: `200 OK`.
+- El cos de la resposta conté les dades de la playlist amb aquest identificador.
+
+{
+	"success": true,
+	"code": 200,
+	"data": {
+		"id": "7C5BC527-79B8-40D2-9AC9-6B69A265E61B",
+		"title": "Favorits",
+		"user": "B7D2444B-D8A3-4064-9F88-65C737620547"
+	}
+}
+
+**Prova satisfactòria:** Sí.
