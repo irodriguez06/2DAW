@@ -91,6 +91,9 @@ const Play = () => {
     setIsPlaying(true);
   }
 
+  function stopPlaying() {
+    setIsPlaying(false);
+  }
 
   function handleClickRandom() {
     if (tracks.length === 0) {
@@ -197,7 +200,7 @@ const Play = () => {
         <p><button type="button" onClick={handleClickRandom}>Random</button></p>
         <Reproduint
           playingTrackTitle={isPlaying && track !== null ? track.title : null}
-          stop={() => setIsPlaying(false)}
+          stop={stopPlaying}
         />
       </main>
     </>
