@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router";
 import type { AddHistory } from "../../APIManagment/History/Interfaces/HistoryCreate";
 import type { GETTrack } from "../../APIManagment/Tracks/Interfaces/Track";
 import Reproduint from "../../Components/Reproduint/reproduint";
@@ -15,6 +16,7 @@ interface TrackLikeTotal {
 }
 
 const Play = () => {
+  const navigate = useNavigate();
 
   const [tracks, setTracks] = useState<GETTrack[]>([]);
   const [track, setTrack] = useState<TrackView | null>(null);
@@ -135,6 +137,12 @@ const Play = () => {
     );
   }
 
+  function afegirAPlaylist() {
+    if (track !== null) {
+      navigate(`/AddToPlaylist/${track.id}`);
+    }
+  }
+
   function gestionarReset() {
     // setTrack((prev) => prev === null
     //   ? prev
@@ -179,7 +187,13 @@ const Play = () => {
         }
         {track !== null && (
           <section>
-            <SongCard trackInfo={track} play={handlePlay} like={gestionarLikes} reset={gestionarReset} />
+            <SongCard
+              trackInfo={track}
+              play={handlePlay}
+              like={gestionarLikes}
+              reset={gestionarReset}
+              addToPlaylist={afegirAPlaylist}
+            />
           </section>
         )}
         <p><button type="button" onClick={handleClickRandom}>Random</button></p>

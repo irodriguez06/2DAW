@@ -5,4 +5,5 @@ export interface SongCardProps {
     play: () => void;
     like: () => void;
     reset: () => void;
+    addToPlaylist: () => void;
 }

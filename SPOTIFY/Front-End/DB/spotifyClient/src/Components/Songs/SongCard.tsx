@@ -28,6 +28,7 @@ const SongCard = (props:SongCardProps) => {
                 {props.trackInfo.likes.totalLikes}
             </p>
             <p><button type="button" onClick={() => handleClickPlay()}>Play</button></p>
+            <p><button type="button" onClick={props.addToPlaylist}>Afegir a una playlist</button></p>
             <p><button type="button" onClick={() => handleClickReset()}>Reiniciar</button></p>
         </>
     )

@@ -5,6 +5,7 @@ import Play from './Pages/Authenticated/Play';
 import User from './Pages/Authenticated/User';
 import Profile from './Pages/Authenticated/Profile';
 import Playlists from './Pages/Authenticated/Playlists';
+import AddToPlaylist from './Pages/Authenticated/AddToPlaylist';
 import Admin from './Pages/Admin/Admin';
 import SongManagement from './Pages/Admin/SongManagement';
 
@@ -28,6 +29,7 @@ function App() {
         <Route path="/Playlists" element={<Playlists />} />
         <Route path="/Admin" element={<Admin />} />
         <Route path="/Play" element={<Play />} />
+        <Route path="/AddToPlaylist/:trackId" element={<AddToPlaylist />} />
         <Route path="/SongManagement" element={<SongManagement />} />
       </Routes>
     </BrowserRouter>
