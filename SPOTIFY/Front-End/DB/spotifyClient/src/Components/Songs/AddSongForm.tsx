@@ -34,7 +34,7 @@ const AddSongForm = (props: AddSongFormProps) => {
 
     return (
         <>
-            <h1>Afegir cançó</h1>
+            <h1>{props.song ? "Editar cançó" : "Afegir cançó"}</h1>
             <form onSubmit={handleSubmit}>
                 <p>
                     <label>

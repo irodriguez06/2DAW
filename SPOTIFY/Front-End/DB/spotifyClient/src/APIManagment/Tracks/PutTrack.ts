@@ -1,8 +1,9 @@
 import type { TrackCreate } from "./Interfaces/TrackCreate";
+import { ENV } from "../../Config/env";
 
 export async function PutTrack(newTrack: TrackCreate, id:string): Promise<void> {
     const response: Response = await fetch(
-        `http://localhost:3000/tracks/${id}`, 
+        `${ENV.API_BASE_URL}/tracks/${id}`,
         {
             method: "PUT",
             headers: {
