@@ -25,7 +25,10 @@ const Profile = () => {
     async function carregarDades(): Promise<void> {
         const historyResponse = await fetch(`${ENV.API_BASE_URL}/histories`);
         const allHistory: GETHistory[] = await historyResponse.json() as GETHistory[];
-        setHistory(allHistory.filter((item) => item.user === getUser()));
+        const userHistory = allHistory
+            .filter((item) => item.user === getUser())
+            .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+        setHistory(userHistory);
 
         const playlistsResponse = await fetch(`${ENV.API_BASE_URL}/playlists`);
         const allPlaylists: GETPlaylist[] = await playlistsResponse.json() as GETPlaylist[];
