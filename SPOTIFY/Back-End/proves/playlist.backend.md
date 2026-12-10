@@ -66,3 +66,25 @@ curl -i --request GET \
 }
 
 **Prova satisfactòria:** Sí.
+
+## POST — Afegir una playlist amb dades correctes
+
+**Descripció:** Comprovar que l'API crea bé una playlist amb dades correctes.
+
+**Comanda utilitzada:**
+
+```bash
+curl -i --request POST \
+  --url 
+```
+ {
+    "title": "Per escoltar al cotxe",
+	"user": "B7D2444B-D8A3-4064-9F88-65C737620547"
+ }
+
+**Resultat esperat:**
+
+- Codi HTTP: `201 Created`.
+- La playlist s'afegeix correctament a la base de dades.
+
+**Prova satisfactòria:** Sí.
