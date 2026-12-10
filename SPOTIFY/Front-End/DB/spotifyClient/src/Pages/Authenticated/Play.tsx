@@ -7,6 +7,7 @@ import ListSongs from "../../Components/Songs/ListSongs";
 import SongCard from "../../Components/Songs/SongCard";
 import type { TrackView } from "../../Components/Songs/Types/TrackView";
 import { ENV } from "../../Config/env";
+import { getUser } from "../../Config/user";
 
 type LikeAction = 1 | -1;
 
@@ -55,18 +56,14 @@ const Play = () => {
     }, []);
 
 
-  async function incrementarReproduccions() {
-    if (track === null) {
-      return false;
-    }
-
+  async function registrarHistorico(selectedTrack: { id: string }): Promise<void> {
     const newHistory: AddHistory = {
-      user: "123",
-      track: track.id
+      user: getUser(),
+      track: selectedTrack.id
     }
 
     const response: Response = await fetch(
-      "http://localhost:3000/traqcks/user/history",
+      `${ENV.API_BASE_URL}/histories`,
       {
         method: "POST",
         headers: {
@@ -76,13 +73,13 @@ const Play = () => {
       })
 
     if (!response.ok) {
-      return false;
+      return;
     }
 
-    // setTrack((prev) => prev === null || prev.id !== track.id
-    //   ? prev
-    //   : { ...prev, reproduccions: prev.reproduccions + 1 }
-    // );
+    setTrack((prev) => prev === null || prev.id !== selectedTrack.id
+      ? prev
+      : { ...prev, reproduccions: prev.reproduccions + 1 }
+    );
   }
 
   function handlePlay() {
@@ -90,7 +87,7 @@ const Play = () => {
       return;
     }
 
-    incrementarReproduccions();
+    void registrarHistorico(track);
     setIsPlaying(true);
   }
 
@@ -153,6 +150,7 @@ const Play = () => {
   async function play(selectedTrack: GETTrack): Promise<void> {
     const trackLoaded = await seleccionarTrack(selectedTrack);
     if (trackLoaded) {
+      await registrarHistorico(selectedTrack);
       setIsPlaying(true);
     }
   }
