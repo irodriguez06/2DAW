@@ -6,6 +6,8 @@ const Admin = () => {
             <h2>Admin</h2>
             <Link to="/SongManagement">Gestió de cançons</Link>
             <br />
+            <Link to="/PlaylistManagement">Gestió de playlists</Link>
+            <br />
             <Link to="/">Tornar</Link>
         </main>
     );
