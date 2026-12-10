@@ -9,6 +9,7 @@ import AddToPlaylist from './Pages/Authenticated/AddToPlaylist';
 import Admin from './Pages/Admin/Admin';
 import SongManagement from './Pages/Admin/SongManagement';
 import PlaylistManagement from './Pages/Admin/PlaylistManagement';
+import ArtistManagement from './Pages/Admin/ArtistManagement';
 
 function App() {
   return (
@@ -33,6 +34,7 @@ function App() {
         <Route path="/AddToPlaylist/:trackId" element={<AddToPlaylist />} />
         <Route path="/SongManagement" element={<SongManagement />} />
         <Route path="/PlaylistManagement" element={<PlaylistManagement />} />
+        <Route path="/ArtistManagement" element={<ArtistManagement />} />
       </Routes>
     </BrowserRouter>
   );
