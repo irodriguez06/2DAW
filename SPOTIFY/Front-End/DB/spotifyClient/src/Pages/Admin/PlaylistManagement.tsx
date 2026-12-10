@@ -17,6 +17,16 @@ const PlaylistManagement = () => {
         setPlaylists(listPlaylist);
     }
 
+    async function eliminarPlaylist(playlist: GETPlaylist): Promise<void> {
+        const resposta = await fetch(`${ENV.API_BASE_URL}/playlists/${playlist.id}`, {
+            method: "DELETE"
+        });
+
+        if (resposta.ok) {
+            await carregarDadesPlaylist();
+        }
+    }
+
     useEffect(() => {
         void carregarDadesPlaylist();
     }, []);
@@ -28,6 +38,9 @@ const PlaylistManagement = () => {
                 {playlists.map((playlist) => (
                     <li key={playlist.id}>
                         {playlist.title} - Usuari: {playlist.user}
+                        <button type="button" onClick={() => eliminarPlaylist(playlist)}>
+                            Eliminar
+                        </button>
                     </li>
                 ))}
             </ul>
