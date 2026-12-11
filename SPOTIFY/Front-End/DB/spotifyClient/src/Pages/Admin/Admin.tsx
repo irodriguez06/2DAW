@@ -10,6 +10,8 @@ const Admin = () => {
             <br />
             <Link to="/ArtistManagement">Gestió d'artistes</Link>
             <br />
+            <Link to="/UserManagement">Gestió d'usuaris</Link>
+            <br />
             <Link to="/">Tornar</Link>
         </main>
     );
