@@ -11,6 +11,10 @@ interface GETCountry {
 const ArtistManagement = () => {
     const [artists, setArtists] = useState<GETArtist[]>([]);
     const [countries, setCountries] = useState<GETCountry[]>([]);
+    const [editingArtist, setEditingArtist] = useState<GETArtist | null>(null);
+    const [editedName, setEditedName] = useState("");
+    const [editedAlias, setEditedAlias] = useState("");
+    const [editedCountry, setEditedCountry] = useState("");
 
     async function carregarDadesArtist(): Promise<void> {
         const resposta = await fetch(`${ENV.API_BASE_URL}/artists`);
@@ -41,6 +45,30 @@ const ArtistManagement = () => {
         });
 
         await carregarDadesArtist();
+    }
+
+    async function editarArtist(event: SubmitEvent<HTMLFormElement>): Promise<void> {
+        event.preventDefault();
+        if (editingArtist === null) {
+            return;
+        }
+
+        const resposta = await fetch(`${ENV.API_BASE_URL}/artists/${editingArtist.id}`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                nom: editedName,
+                alias: editedAlias,
+                pais: editedCountry
+            })
+        });
+
+        if (resposta.ok) {
+            setEditingArtist(null);
+            await carregarDadesArtist();
+        }
     }
 
     useEffect(() => {
@@ -77,9 +105,62 @@ const ArtistManagement = () => {
                 {artists.map((artist) => (
                     <li key={artist.id}>
                         {artist.nom} - {artist.alias ?? ""} - {artist.pais}
+                        <button
+                            type="button"
+                            onClick={() => {
+                                setEditingArtist(artist);
+                                setEditedName(artist.nom);
+                                setEditedAlias(artist.alias ?? "");
+                                setEditedCountry(artist.pais);
+                            }}
+                        >
+                            Editar
+                        </button>
                     </li>
                 ))}
             </ul>
+
+            {editingArtist !== null && (
+                <form onSubmit={editarArtist}>
+                    <label>
+                        Nom:
+                        <input
+                            type="text"
+                            value={editedName}
+                            onChange={(event) => setEditedName(event.target.value)}
+                            required
+                        />
+                    </label>
+                    <label>
+                        Alias:
+                        <input
+                            type="text"
+                            value={editedAlias}
+                            onChange={(event) => setEditedAlias(event.target.value)}
+                            required
+                        />
+                    </label>
+                    <label>
+                        País:
+                        <select
+                            value={editedCountry}
+                            onChange={(event) => setEditedCountry(event.target.value)}
+                            required
+                        >
+                            {countries.map((country) => (
+                                <option key={country.id} value={country.name}>
+                                    {country.name}
+                                </option>
+                            ))}
+                        </select>
+                    </label>
+                    <button type="submit">Desar canvis</button>
+                    <button type="button" onClick={() => setEditingArtist(null)}>
+                        Cancel·lar
+                    </button>
+                </form>
+            )}
+
             <Link to="/Admin">Tornar a Admin</Link>
         </main>
     );
