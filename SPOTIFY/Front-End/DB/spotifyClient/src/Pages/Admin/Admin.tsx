@@ -12,6 +12,8 @@ const Admin = () => {
             <br />
             <Link to="/UserManagement">Gestió d'usuaris</Link>
             <br />
+            <Link to="/HistoryManagement">Historial global</Link>
+            <br />
             <Link to="/">Tornar</Link>
         </main>
     );
