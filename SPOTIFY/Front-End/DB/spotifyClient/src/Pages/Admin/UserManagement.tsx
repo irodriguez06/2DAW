@@ -17,6 +17,16 @@ const UserManagement = () => {
         setUsers(listUser);
     }
 
+    async function eliminarUser(user: GETUser): Promise<void> {
+        const resposta = await fetch(`${ENV.API_BASE_URL}/users/${user.id}`, {
+            method: "DELETE"
+        });
+
+        if (resposta.ok) {
+            await carregarDadesUser();
+        }
+    }
+
     useEffect(() => {
         void carregarDadesUser();
     }, []);
@@ -28,6 +38,9 @@ const UserManagement = () => {
                 {users.map((user) => (
                     <li key={user.id}>
                         {user.email} - {user.country}
+                        <button type="button" onClick={() => eliminarUser(user)}>
+                            Eliminar
+                        </button>
                     </li>
                 ))}
             </ul>
