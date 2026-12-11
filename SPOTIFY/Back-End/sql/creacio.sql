@@ -151,7 +151,8 @@ CREATE TABLE AlbumTracks (
 
     CONSTRAINT FK_AlbumTracks_Album
         FOREIGN KEY (album_id)
-        REFERENCES Album(id),
+        REFERENCES Album(id)
+        ON DELETE CASCADE,
 
     CONSTRAINT FK_AlbumTracks_Track
         FOREIGN KEY (track_id)
