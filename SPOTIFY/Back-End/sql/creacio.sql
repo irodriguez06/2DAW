@@ -128,7 +128,8 @@ CREATE TABLE PlaylistTracks (
 
     CONSTRAINT FK_PlaylistTracks_Playlist
         FOREIGN KEY (playlist_id)
-        REFERENCES Playlist(id),
+        REFERENCES Playlist(id)
+        ON DELETE CASCADE,
 
     CONSTRAINT FK_PlaylistTracks_Track
         FOREIGN KEY (track_id)
