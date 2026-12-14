@@ -76,3 +76,31 @@
 - El botó `Stop` desapareix.
 
 **Prova satisfactòria:** Sí.
+
+## 4. Volum — Incrementar i decrementar
+
+**Descripció:** Comprovar que el volum es pot incrementar i decrementar sense superar els límits.
+
+**Comandament i navegació realitzats:**
+
+1. Entrar al reproductor.
+2. Comprovar el volum inicial.
+3. Prémer el botó `-` fins arribar a `0`.
+4. Tornar a prémer `-` i comprovar que no baixa més.
+5. Prémer el botó `+` fins arribar a `100`.
+6. Tornar a prémer `+` i comprovar que no puja més.
+
+**Resultat esperat:**
+
+- El volum inicial és `50`.
+- El volum mínim és `0`.
+- El volum màxim és `100`.
+- Els botons no permeten superar aquests límits.
+
+**Resultat obtingut:**
+
+- El volum es pot incrementar i decrementar correctament.
+- Només varia entre `0` i `100`.
+- Els límits mínim i màxim es respecten.
+
+**Prova satisfactòria:** Sí.
