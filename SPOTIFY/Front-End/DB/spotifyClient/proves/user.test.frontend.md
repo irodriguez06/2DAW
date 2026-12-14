@@ -50,3 +50,29 @@
 - Les imatges corresponents al like i al dislike es mostren correctament.
 
 **Prova satisfactòria:** Sí.
+
+## 3. Stop — Aturar la reproducció
+
+**Descripció:** Reproduir un track i aturar-ne la reproducció simulada amb el botó `Stop`.
+
+**Comandament i navegació realitzats:**
+
+1. Entrar al reproductor.
+2. Seleccionar i reproduir un track amb el botó `Play`.
+3. Comprovar que apareix el títol a la secció del reproductor.
+4. Prémer el botó `Stop`.
+5. Comprovar que el títol deixa de mostrar-se i apareix `no song is playing`.
+
+**Resultat esperat:**
+
+- La reproducció simulada s’atura.
+- El requadre deixa de mostrar el track seleccionat.
+- Desapareix el botó `Stop`.
+
+**Resultat obtingut:**
+
+- El botó `Stop` atura la reproducció simulada.
+- El requadre deixa de mostrar el track i mostra `no song is playing`.
+- El botó `Stop` desapareix.
+
+**Prova satisfactòria:** Sí.
