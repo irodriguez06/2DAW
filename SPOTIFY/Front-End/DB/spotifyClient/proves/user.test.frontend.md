@@ -151,3 +151,22 @@
 - El track es mostra dins de la playlist.
 
 **Prova satisfactòria:** Sí.
+
+
+## 7. Treure un track d'una playlist
+
+**Descripció:** Comprovar que es pot eliminar un track de dins d'una playlist sense eliminar la playlist.
+
+**Comandament i navegació realitzats:**
+
+1. Entrar a la secció de playlists.
+2. Obrir una playlist que contingui almenys un track.
+3. Seleccionar l'opció per treure un track de la playlist.
+4. Comprovar que el track deixa d'aparèixer dins de la playlist.
+5. Tornar a obrir la playlist i confirmar que continua existint.
+
+**Resultat esperat:**
+
+- El track seleccionat desapareix del contingut de la playlist.
+- La playlist continua existint i no es borra.
+- Els altres tracks de la playlist continuen mostrant-se correctament.
