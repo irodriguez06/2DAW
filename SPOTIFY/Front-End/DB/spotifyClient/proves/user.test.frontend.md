@@ -104,3 +104,27 @@
 - Els límits mínim i màxim es respecten.
 
 **Prova satisfactòria:** Sí.
+
+## 5. Random — Seleccionar una cançó aleatòria
+
+**Descripció:** Comprovar que el botó Random selecciona una cançó disponible i inicia la reproducció simulada.
+
+**Comandament i navegació realitzats:**
+
+1. Entrar al reproductor.
+2. Prémer el botó `Random`.
+3. Comprovar que apareix un track al requadre de reproducció.
+4. Tornar a prémer `Random` i comprovar que es pot seleccionar un altre track disponible.
+
+**Resultat esperat:**
+
+- Random selecciona una cançó del llistat de tracks disponibles.
+- El títol i les dades mostren el mateix track.
+- La reproducció simulada comença amb el track seleccionat.
+
+**Resultat obtingut:**
+
+- El botó `Random` selecciona una cançó aleatòria.
+- Les dades i el requadre de reproducció corresponen al track seleccionat.
+
+**Prova satisfactòria:** Sí.
