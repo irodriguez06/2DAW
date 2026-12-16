@@ -170,3 +170,28 @@
 - El track seleccionat desapareix del contingut de la playlist.
 - La playlist continua existint i no es borra.
 - Els altres tracks de la playlist continuen mostrant-se correctament.
+
+## 8. Crear una playlist nova
+
+**Descripció:** Comprovar que es pot crear una playlist nova amb un nom.
+
+**Comandament i navegació realitzats:**
+
+1. Entrar a la secció de playlists.
+2. Escriure un nom nou per a la playlist.
+3. Prémer el botó `Crear`.
+4. Comprovar que apareix la nova playlist al llistat.
+5. Obrir-la i confirmar que comença sense tracks.
+
+**Resultat esperat:**
+
+- Es crea la playlist amb el nom indicat.
+- La nova playlist apareix al llistat.
+- La playlist creada comença buida.
+
+**Resultat obtingut:**
+
+- La playlist nova s'ha creat correctament amb el nom indicat.
+- Apareix al llistat i queda disponible sense tracks.
+
+**Prova satisfactòria:** Sí.
