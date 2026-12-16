@@ -128,3 +128,26 @@
 - Les dades i el requadre de reproducció corresponen al track seleccionat.
 
 **Prova satisfactòria:** Sí.
+
+## 6. Afegir un track a una playlist
+
+**Descripció:** Comprovar que es pot afegir un track a una playlist existent.
+
+**Comandament i navegació realitzats:**
+
+1. Entrar al reproductor i seleccionar un track.
+2. Obrir l'opció per afegir el track a una playlist.
+3. Seleccionar una playlist existent.
+4. Obrir la playlist i comprovar que el track hi apareix.
+
+**Resultat esperat:**
+
+- El track s'afegeix a la playlist seleccionada.
+- El track es mostra dins del contingut de la playlist.
+
+**Resultat obtingut:**
+
+- El track s'ha afegit correctament a la playlist seleccionada.
+- El track es mostra dins de la playlist.
+
+**Prova satisfactòria:** Sí.
