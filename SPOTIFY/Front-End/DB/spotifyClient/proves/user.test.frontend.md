@@ -220,3 +220,26 @@
 - La playlist continua existent amb el nou nom i conserva el seu contingut.
 
 **Prova satisfactòria:** Sí.
+
+## 10. Eliminar una playlist
+
+**Descripció:** Comprovar que es pot eliminar una playlist existent.
+
+**Comandament i navegació realitzats:**
+
+1. Entrar a la secció de playlists.
+2. Seleccionar una playlist i prémer `Eliminar`.
+3. Confirmar l'eliminació.
+4. Comprovar que la playlist desapareix del llistat.
+
+**Resultat esperat:**
+
+- La playlist seleccionada s'elimina.
+- La playlist deixa de mostrar-se al llistat.
+
+**Resultat obtingut:**
+
+- La playlist seleccionada s'ha eliminat correctament.
+- Ja no apareix al llistat.
+
+**Prova satisfactòria:** Sí.
