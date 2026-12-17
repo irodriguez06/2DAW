@@ -93,3 +93,26 @@
 
 **Prova satisfactòria:** Sí.
 
+## 6. Consultar l'historial global
+
+**Descripció:** Comprovar que la gestió d'historial mostra els registres globals de reproducció.
+
+**Comandament i navegació realitzats:**
+
+1. Entrar a `Admin`.
+2. Obrir la gestió d'historial.
+3. Comprovar que es mostra el llistat global d'historial.
+4. Comprovar que cada registre mostra usuari, track i data.
+
+**Resultat esperat:**
+
+- L'historial global mostra els registres de reproducció.
+- Cada registre mostra l'usuari, el track i la data associats.
+
+**Resultat obtingut:**
+
+- El llistat global d'historial es mostra correctament.
+- Els registres inclouen usuari, track i data.
+
+**Prova satisfactòria:** Sí.
+
