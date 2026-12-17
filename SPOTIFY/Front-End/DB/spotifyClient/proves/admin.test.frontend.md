@@ -70,3 +70,26 @@
 
 **Prova satisfactòria:** Sí.
 
+## 4. Gestionar artistes
+
+**Descripció:** Comprovar que la gestió d'artistes mostra el llistat i permet realitzar les accions disponibles.
+
+**Comandament i navegació realitzats:**
+
+1. Entrar a `Admin`.
+2. Obrir la gestió d'artistes.
+3. Comprovar que es mostra el llistat d'artistes.
+4. Provar, si està disponible, crear un artista nou i, després, editar-ne les dades.
+
+**Resultat esperat:**
+
+- La gestió d'artistes mostra el llistat.
+- Les accions disponibles es poden executar.
+
+**Resultat obtingut:**
+
+- El llistat d'artistes es mostra correctament.
+- Les accions disponibles de gestió funcionen.
+
+**Prova satisfactòria:** Sí.
+
