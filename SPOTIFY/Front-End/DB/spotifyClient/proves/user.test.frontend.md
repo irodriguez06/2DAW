@@ -195,3 +195,28 @@
 - Apareix al llistat i queda disponible sense tracks.
 
 **Prova satisfactòria:** Sí.
+
+## 9. Editar el nom d'una playlist
+
+**Descripció:** Comprovar que es pot modificar el nom d'una playlist existent.
+
+**Comandament i navegació realitzats:**
+
+1. Entrar a la secció de playlists.
+2. Seleccionar una playlist i prémer `Editar`.
+3. Canviar el nom i confirmar el canvi.
+4. Comprovar que el nou nom apareix al llistat.
+5. Obrir la playlist i confirmar que continua existent i conserva el seu contingut.
+
+**Resultat esperat:**
+
+- La playlist mostra el nou nom al llistat.
+- La playlist continua existent.
+- El contingut de la playlist es conserva després d'editar el nom.
+
+**Resultat obtingut:**
+
+- El nom de la playlist s'ha editat correctament.
+- La playlist continua existent amb el nou nom i conserva el seu contingut.
+
+**Prova satisfactòria:** Sí.
