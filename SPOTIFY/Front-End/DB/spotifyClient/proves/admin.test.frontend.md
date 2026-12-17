@@ -24,3 +24,26 @@
 
 **Prova satisfactòria:** Sí.
 
+## 2. Gestionar tracks
+
+**Descripció:** Comprovar que la gestió de tracks mostra el llistat i permet fer les accions disponibles.
+
+**Comandament i navegació realitzats:**
+
+1. Entrar a `Admin`.
+2. Obrir `SongManagement` o la gestió de cançons.
+3. Comprovar que es mostra el llistat de tracks.
+4. Seleccionar una cançó i provar l'eliminació si n'hi ha una disponible.
+
+**Resultat esperat:**
+
+- La gestió de tracks mostra el llistat.
+- Les accions disponibles es poden executar.
+
+**Resultat obtingut:**
+
+- El llistat de tracks es mostra correctament.
+- Les accions disponibles de gestió funcionen.
+
+**Prova satisfactòria:** Sí.
+
