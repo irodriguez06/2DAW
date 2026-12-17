@@ -47,3 +47,26 @@
 
 **Prova satisfactòria:** Sí.
 
+## 3. Gestionar playlists
+
+**Descripció:** Comprovar que la gestió de playlists mostra el llistat global i permet fer les accions disponibles.
+
+**Comandament i navegació realitzats:**
+
+1. Entrar a `Admin`.
+2. Obrir la gestió de playlists.
+3. Comprovar que es mostra el llistat global de playlists.
+4. Seleccionar una playlist i provar l'acció d'eliminar si n'hi ha una disponible.
+
+**Resultat esperat:**
+
+- La gestió de playlists mostra el llistat global.
+- Les accions disponibles es poden executar.
+
+**Resultat obtingut:**
+
+- El llistat global de playlists es mostra correctament.
+- Les accions disponibles de gestió funcionen.
+
+**Prova satisfactòria:** Sí.
+
