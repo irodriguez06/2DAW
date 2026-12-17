@@ -243,3 +243,28 @@
 - Ja no apareix al llistat.
 
 **Prova satisfactòria:** Sí.
+
+## 11. Mostrar historial i playlists al Perfil
+
+**Descripció:** Comprovar que el Perfil mostra l'historial de reproduccions i les playlists de l'usuari.
+
+**Comandament i navegació realitzats:**
+
+1. Entrar a `Perfil`.
+2. Comprovar que es mostra l'historial de reproduccions.
+3. Comprovar que les playlists de l'usuari apareixen a la secció corresponent.
+4. Obrir una playlist i comprovar que mostra el seu contingut.
+
+**Resultat esperat:**
+
+- El Perfil mostra l'historial de reproduccions.
+- Les playlists associades a l'usuari apareixen al Perfil.
+- En obrir una playlist, se'n mostra el contingut.
+
+**Resultat obtingut:**
+
+- El Perfil mostra l'historial i les playlists de l'usuari.
+- Una playlist oberta mostra el seu contingut.
+
+**Prova satisfactòria:** Sí.
+
