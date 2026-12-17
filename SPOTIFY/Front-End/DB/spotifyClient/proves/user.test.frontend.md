@@ -268,3 +268,25 @@
 
 **Prova satisfactòria:** Sí.
 
+## 12. Historial: l'última reproducció apareix primer
+
+**Descripció:** Comprovar que una reproducció nova apareix al principi de l'historial del Perfil.
+
+**Comandament i navegació realitzats:**
+
+1. Entrar al reproductor.
+2. Reproduir un track diferent de l'últim reproduït anteriorment.
+3. Entrar a `Perfil`.
+4. Comprovar que la reproducció nova apareix a la part superior de l'historial.
+
+**Resultat esperat:**
+
+- L'historial mostra primer la reproducció més recent.
+- El track reproduït apareix a la part superior.
+
+**Resultat obtingut:**
+
+- La reproducció nova apareix a la part superior de l'historial.
+
+**Prova satisfactòria:** Sí.
+
