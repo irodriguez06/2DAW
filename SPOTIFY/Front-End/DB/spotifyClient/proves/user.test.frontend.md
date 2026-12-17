@@ -290,3 +290,28 @@
 
 **Prova satisfactòria:** Sí.
 
+## 13. Navegació entre seccions d'usuari
+
+**Descripció:** Comprovar que es pot navegar entre les seccions d'usuari sense perdre l'accés a les pàgines.
+
+**Comandament i navegació realitzats:**
+
+1. Entrar a `User`.
+2. Navegar a `Reproductor`, `Playlists` i `Perfil`.
+3. Tornar a navegar entre aquestes seccions diverses vegades.
+4. Comprovar que cada pàgina es mostra correctament.
+
+**Resultat esperat:**
+
+- La navegació entre les seccions d'usuari funciona.
+- Cada pàgina mostra el contingut corresponent.
+
+**Resultat obtingut:**
+
+- La navegació entre `Reproductor`, `Playlists` i `Perfil` funciona correctament.
+- Les pàgines es mostren sense perdre'n l'accés.
+
+**Prova satisfactòria:** Sí.
+
+
+
