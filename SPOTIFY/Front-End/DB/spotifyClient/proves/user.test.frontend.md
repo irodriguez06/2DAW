@@ -312,6 +312,3 @@
 - Les pàgines es mostren sense perdre'n l'accés.
 
 **Prova satisfactòria:** Sí.
-
-
-
