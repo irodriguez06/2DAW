@@ -93,6 +93,29 @@
 
 **Prova satisfactòria:** Sí.
 
+## 5. Gestionar usuaris
+
+**Descripció:** Comprovar que la gestió d'usuaris mostra el llistat i permet realitzar les accions disponibles.
+
+**Comandament i navegació realitzats:**
+
+1. Entrar a `Admin`.
+2. Obrir la gestió d'usuaris.
+3. Comprovar que es mostra el llistat d'usuaris.
+4. Seleccionar un usuari i provar l'acció d'eliminar si n'hi ha una disponible.
+
+**Resultat esperat:**
+
+- La gestió d'usuaris mostra el llistat.
+- Les accions disponibles es poden executar.
+
+**Resultat obtingut:**
+
+- El llistat d'usuaris es mostra correctament.
+- Les accions disponibles de gestió funcionen.
+
+**Prova satisfactòria:** Sí.
+
 ## 6. Consultar l'historial global
 
 **Descripció:** Comprovar que la gestió d'historial mostra els registres globals de reproducció.
