@@ -3,7 +3,8 @@ import type { ReproduintProps } from './Types/ReproduintProps';
 
 const Reproduint = (props: ReproduintProps) => {
   const [volume, setVolume] = useState(50);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const internalAudioRef = useRef<HTMLAudioElement | null>(null);
+  const audioRef = props.audioRef ?? internalAudioRef;
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -61,7 +62,7 @@ const Reproduint = (props: ReproduintProps) => {
         <button type="button" onClick={stop}>Stop</button>
       )}
       {props.audioUrl && (
-        <audio ref={audioRef} src={props.audioUrl} />
+        <audio ref={audioRef} src={props.audioUrl} controls />
       )}
     </section>
   );

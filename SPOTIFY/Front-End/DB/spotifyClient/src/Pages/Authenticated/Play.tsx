@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router";
 import type { AddHistory } from "../../APIManagment/History/Interfaces/HistoryCreate";
 import type { GETTrack } from "../../APIManagment/Tracks/Interfaces/Track";
@@ -22,6 +22,7 @@ const Play = () => {
   const [tracks, setTracks] = useState<GETTrack[]>([]);
   const [track, setTrack] = useState<TrackView | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   async function carregarDadesTrack(): Promise<void> {
     const resposta: Response = await fetch(`${ENV.API_BASE_URL}/tracks`);
@@ -89,6 +90,7 @@ const Play = () => {
 
     void registrarHistorico(track);
     setIsPlaying(true);
+    void audioRef.current?.play();
   }
 
   function stopPlaying() {
@@ -205,6 +207,7 @@ const Play = () => {
           audioUrl={track?.audio_file
             ? `${ENV.API_BASE_URL}/track_audios/${encodeURIComponent(track.audio_file)}`
             : null}
+          audioRef={audioRef}
         />
       </main>
     </>
