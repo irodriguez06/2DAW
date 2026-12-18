@@ -201,6 +201,10 @@ const Play = () => {
         <Reproduint
           playingTrackTitle={isPlaying && track !== null ? track.title : null}
           stop={stopPlaying}
+          isPlaying={isPlaying}
+          audioUrl={track?.audio_file
+            ? `${ENV.API_BASE_URL}/track_audios/${encodeURIComponent(track.audio_file)}`
+            : null}
         />
       </main>
     </>

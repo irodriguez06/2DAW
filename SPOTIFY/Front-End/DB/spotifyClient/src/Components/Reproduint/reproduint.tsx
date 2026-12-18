@@ -1,8 +1,40 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ReproduintProps } from './Types/ReproduintProps';
 
 const Reproduint = (props: ReproduintProps) => {
   const [volume, setVolume] = useState(50);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (audio === null) {
+      return;
+    }
+
+    audio.volume = volume / 100;
+  }, [volume]);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (audio === null) {
+      return;
+    }
+
+    if (props.isPlaying === true && props.audioUrl) {
+      void audio.play();
+    } else {
+      audio.pause();
+    }
+  }, [props.isPlaying, props.audioUrl]);
+
+  function stop() {
+    const audio = audioRef.current;
+    if (audio !== null) {
+      audio.pause();
+      audio.currentTime = 0;
+    }
+    props.stop();
+  }
 
   function baixarVolum() {
     if (volume > 0) {
@@ -26,7 +58,10 @@ const Reproduint = (props: ReproduintProps) => {
       </div>
       <p>{props.playingTrackTitle ?? 'no song is playing'}</p>
       {props.playingTrackTitle !== null && (
-        <button type="button" onClick={props.stop}>Stop</button>
+        <button type="button" onClick={stop}>Stop</button>
+      )}
+      {props.audioUrl && (
+        <audio ref={audioRef} src={props.audioUrl} />
       )}
     </section>
   );

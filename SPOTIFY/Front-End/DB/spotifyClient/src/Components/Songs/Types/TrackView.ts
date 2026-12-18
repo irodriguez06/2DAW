@@ -7,4 +7,5 @@ export interface TrackView {
     duration: number;
     reproduccions: number;
     likes: Like;
+    audio_file?: string | null;
 }
