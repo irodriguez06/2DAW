@@ -12,12 +12,18 @@ import { albumTrackRouter } from "./routes/albumTrackRoutes";
 import { likesRouter } from "./routes/likesRoutes";
 import cors from "cors";
 import { corsOptions } from "./config/cors";
+import path from "path";
 
 export const app: Express = express();
 
 app.use(express.json());
 
 app.use(cors(corsOptions));
+
+app.use(
+    "/track_audios",
+    express.static(path.join(process.cwd(), "src", "track_audios"))
+);
 
 app.get("/", (_req: Request, res: Response) => {
     return res.json(JSON.stringify(APICONFIG));
